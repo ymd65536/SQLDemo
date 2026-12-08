@@ -5,7 +5,7 @@ description = "SQL and data format conversion playground"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
-    "duckdb>=2.0.1",
+    "duckdb==2.0.0",
     "fastavro>=1.13.0",
     "jupysql>=0.11.1",
     "pandas>=3.0.6",

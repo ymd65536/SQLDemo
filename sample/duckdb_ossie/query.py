@@ -7,7 +7,7 @@ with duckdb.connect("ossie_demo.duckdb") as con:
 
     sql = con.execute(
         "SELECT ossie_compile(['revenue'], ['customers.country'], [])"
-    ).fetchone()[0]
+    ).fetchall()[0][0]
     print(sql)
 
     con.sql("""
