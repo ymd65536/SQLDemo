@@ -44,3 +44,8 @@ metrics:
       dialects:
         - dialect: ANSI_SQL
           expression: "SUM(CASE WHEN orders.status = 'completed' THEN orders.amount END)"
+  - name: avg_completed_order_amount
+    expression:
+      dialects:
+        - dialect: ANSI_SQL
+          expression: "AVG(CASE WHEN orders.status = 'completed' THEN orders.amount END)"
