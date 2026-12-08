@@ -1,0 +1,46 @@
+version: "0.2.0.dev0"
+name: sales
+
+datasets:
+  - name: orders
+    source: ossie_demo.main.orders
+    fields:
+      - name: customer_id
+        expression:
+          dialects:
+            - {dialect: ANSI_SQL, expression: customer_id}
+      - name: amount
+        expression:
+          dialects:
+            - {dialect: ANSI_SQL, expression: amount}
+      - name: status
+        expression:
+          dialects:
+            - {dialect: ANSI_SQL, expression: status}
+
+  - name: customers
+    source: ossie_demo.main.customers
+    primary_key: [customer_id]
+    fields:
+      - name: customer_id
+        expression:
+          dialects:
+            - {dialect: ANSI_SQL, expression: customer_id}
+      - name: country
+        expression:
+          dialects:
+            - {dialect: ANSI_SQL, expression: country}
+
+relationships:
+  - name: orders_to_customers
+    from: orders
+    to: customers
+    from_columns: [customer_id]
+    to_columns: [customer_id]
+
+metrics:
+  - name: revenue
+    expression:
+      dialects:
+        - dialect: ANSI_SQL
+          expression: "SUM(CASE WHEN orders.status = 'completed' THEN orders.amount END)"

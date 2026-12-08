@@ -18,3 +18,4 @@ users.csv
 *.parquet
 *.jsonl
 *.avro
+*.duckdb
